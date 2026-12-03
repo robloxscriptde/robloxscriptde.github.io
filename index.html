@@ -2,100 +2,196 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta name="google-site-verification" content="-tkU7RX3a49L1x64Og25pAl4MT1w6pFXBlKDSrJUt4s" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Roblox Script DE</title>
+<meta name="google-site-verification" content="-tkU7RX3a49L1x64Og25pAl4MT1w6pFXBlKDSrJUt4s" />
+<title>Roblox Script DE | Scripts & Tutorials</title>
+<meta name="description" content="Roblox Script DE: Entdecke kostenlose Roblox Studio Scripts, Tutorials und hilfreiche Tools auf Deutsch.">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b0d14;color:#f5f5f5;font-family:Arial,sans-serif}
-header{padding:24px 8%;background:#111522;border-bottom:1px solid #252b3b}
-.logo{font-size:27px;font-weight:900;color:#8b7bff}
+body{margin:0;background:#090c14;color:#f5f5f5;font-family:Arial,sans-serif}
+header{background:#111624;padding:22px 7%;border-bottom:1px solid #252c40}
+.logo{font-size:25px;font-weight:900;color:#8b7bff}
 .logo span{color:white}
-nav{margin-top:18px}
-nav a{color:#bbb;text-decoration:none;margin-right:20px}
-.hero{text-align:center;padding:75px 20px;background:linear-gradient(135deg,#17152e,#101827)}
-.hero h1{font-size:42px;margin:0 0 15px}
-.hero h1 span{color:#8b7bff}
-.hero p{color:#aaa;font-size:17px}
-main{max-width:1050px;margin:auto;padding:35px 20px}
-.search{width:100%;padding:16px;background:#171c2a;border:1px solid #30364a;border-radius:10px;color:white;font-size:16px;margin-bottom:25px}
-.section-title{margin:30px 0 18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{background:#151a27;border:1px solid #292f41;border-radius:13px;padding:22px}
-.card h3{margin-top:0}
+nav{margin-top:16px}
+nav a{color:#bbb;text-decoration:none;margin-right:22px}
+nav a:hover{color:#a99cff}
+.hero{text-align:center;padding:75px 20px;background:linear-gradient(135deg,#21164a,#111b32)}
+.hero h1{font-size:clamp(30px,6vw,48px);margin:0}
+.hero h1 span{color:#9887ff}
+.hero p{color:#bbb;font-size:17px}
+main{max-width:1100px;margin:auto;padding:35px 20px}
+.section-title{margin:35px 0 18px}
+.search{width:100%;padding:16px;background:#151b2a;border:1px solid #303950;border-radius:10px;color:white;font-size:16px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 25px}
+.filter{background:#1b2233;color:#ccc;border:1px solid #343c50}
+.filter.active{background:#7968ed;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px}
+.card{background:#151b29;border:1px solid #293248;border-radius:13px;padding:22px}
+.card h3{margin:10px 0}
 .card p{color:#aaa;line-height:1.5}
-.tag{color:#a99cff;font-size:12px}
-button{background:#7866ed;color:white;border:0;border-radius:8px;padding:11px 16px;cursor:pointer;font-weight:bold}
-button:hover{background:#6552d6}
-footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252b3b;margin-top:50px}
-a{color:#a99cff}
+.tag{color:#a99aff;font-size:12px;font-weight:bold}
+button{background:#7968ed;color:white;border:0;border-radius:8px;padding:12px 16px;cursor:pointer;font-weight:bold}
+button:hover{background:#6251d0}
+.empty{color:#aaa;display:none;padding:20px}
+.info{background:#151b29;padding:22px;border-radius:12px;color:#bbb;line-height:1.6}
+footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252c40;margin-top:55px}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">ROBLOX <span>SCRIPT DE</span></div>
 <nav>
 <a href="#scripts">Scripts</a>
 <a href="#tutorials">Tutorials</a>
-<a href="#reviews">Reviews</a>
+<a href="#about">Über uns</a>
 </nav>
 </header>
 
 <section class="hero">
 <h1>ROBLOX <span>SCRIPT DE</span></h1>
-<p>Scripts, Tutorials, Reviews und alles rund um Roblox.</p>
+<p>Deine Plattform für Roblox Studio Scripts, Tutorials und Tools.</p>
 </section>
 
 <main>
 <h2 class="section-title" id="scripts">Script-Bibliothek</h2>
-<input class="search" id="search" placeholder="Scripts durchsuchen..." oninput="filterScripts()">
+<input class="search" id="search" placeholder="🔎 Scripts suchen..." oninput="filterScripts()">
+
+<div class="filters">
+<button class="filter active" data-category="Alle" onclick="setCategory('Alle',this)">Alle</button>
+<button class="filter" data-category="Gameplay" onclick="setCategory('Gameplay',this)">Gameplay</button>
+<button class="filter" data-category="GUI" onclick="setCategory('GUI',this)">GUI</button>
+<button class="filter" data-category="Systeme" onclick="setCategory('Systeme',this)">Systeme</button>
+</div>
 
 <div class="grid" id="scriptGrid">
-<div class="card" data-search="beispiel script">
-<span class="tag">BEISPIEL</span>
-<h3>Mein erstes Script</h3>
-<p>Hier kannst du später deine eigenen Roblox-Studio-Scripts veröffentlichen.</p>
-<button onclick="copyScript('print(&quot;Hello Roblox!&quot;)')">Script kopieren</button>
+
+<div class="card" data-category="Gameplay" data-search="leaderstats punkte spieler statistik">
+<span class="tag">GAMEPLAY</span>
+<h3>Leaderstats System</h3>
+<p>Zeigt Spielern ihre Punkte in der Roblox-Spielerliste an.</p>
+<button onclick="copyScript('leaderstats')">Script kopieren</button>
 </div>
+
+<div class="card" data-category="Gameplay" data-search="coin münze sammeln punkte">
+<span class="tag">GAMEPLAY</span>
+<h3>Coin Sammelsystem</h3>
+<p>Ein einfaches Sammelsystem für Münzen mit Punktebelohnung.</p>
+<button onclick="copyScript('coins')">Script kopieren</button>
 </div>
+
+<div class="card" data-category="Systeme" data-search="part berührung touch">
+<span class="tag">SYSTEME</span>
+<h3>Touch-Erkennung</h3>
+<p>Erkennt, wenn ein Spieler einen bestimmten Part berührt.</p>
+<button onclick="copyScript('touch')">Script kopieren</button>
+</div>
+
+</div>
+
+<p class="empty" id="empty">Keine Scripts gefunden.</p>
 
 <h2 class="section-title" id="tutorials">Tutorials</h2>
 <div class="grid">
 <div class="card">
+<span class="tag">ANFÄNGER</span>
 <h3>Roblox Studio Grundlagen</h3>
-<p>Hier erscheinen bald einfache Anleitungen für Roblox Studio.</p>
+<p>Lerne die Grundlagen von Roblox Studio und Lua.</p>
+</div>
+<div class="card">
+<span class="tag">TUTORIAL</span>
+<h3>Scripts einfügen</h3>
+<p>Erfahre, wo du Scripts in deinem eigenen Roblox-Spiel einfügst.</p>
 </div>
 </div>
 
-<h2 class="section-title" id="reviews">Reviews</h2>
-<div class="grid">
-<div class="card">
-<h3>Tool-Reviews</h3>
-<p>Hier findest du künftig Tests und Bewertungen von Roblox-Tools.</p>
-</div>
+<h2 class="section-title" id="about">Über Roblox Script DE</h2>
+<div class="info">
+Roblox Script DE ist eine unabhängige Plattform für Roblox-Entwickler.
+Hier findest du Scripts, Tutorials und hilfreiche Informationen rund um Roblox Studio.
 </div>
 </main>
 
 <footer>
 <p>© 2026 Roblox Script DE</p>
-<p>Eine unabhängige Roblox-Community.</p>
+<p>Unabhängige Community. Nicht mit Roblox Corporation verbunden.</p>
 </footer>
 
 <script>
-function copyScript(code){
-navigator.clipboard.writeText(code).then(()=>{
-alert("Script wurde kopiert!");
-}).catch(()=>{
-alert("Kopieren nicht möglich. Bitte HTTPS verwenden.");
-});
+const scripts = {
+leaderstats: `game.Players.PlayerAdded:Connect(function(player)
+    local leaderstats = Instance.new("Folder")
+    leaderstats.Name = "leaderstats"
+    leaderstats.Parent = player
+
+    local points = Instance.new("IntValue")
+    points.Name = "Punkte"
+    points.Value = 0
+    points.Parent = leaderstats
+end)`,
+coins: `local coin = script.Parent
+
+coin.Touched:Connect(function(hit)
+    local character = hit.Parent
+    local player = game.Players:GetPlayerFromCharacter(character)
+
+    if player then
+        local stats = player:FindFirstChild("leaderstats")
+        local points = stats and stats:FindFirstChild("Punkte")
+
+        if points then
+            points.Value = points.Value + 1
+            coin:Destroy()
+        end
+    end
+end)`,
+touch: `local part = script.Parent
+
+part.Touched:Connect(function(hit)
+    local character = hit.Parent
+    local player = game.Players:GetPlayerFromCharacter(character)
+
+    if player then
+        print(player.Name .. " hat den Part berührt!")
+    end
+end)`
+};
+
+let activeCategory = "Alle";
+
+function setCategory(category,button){
+    activeCategory = category;
+    document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+    button.classList.add("active");
+    filterScripts();
 }
+
 function filterScripts(){
-const query=document.getElementById("search").value.toLowerCase();
-document.querySelectorAll("#scriptGrid .card").forEach(card=>{
-card.style.display=card.dataset.search.includes(query)?"block":"none";
-});
+    const query = document.getElementById("search").value.toLowerCase();
+    let visible = 0;
+
+    document.querySelectorAll("#scriptGrid .card").forEach(card=>{
+        const matchesText = card.dataset.search.includes(query) ||
+            card.innerText.toLowerCase().includes(query);
+        const matchesCategory = activeCategory === "Alle" ||
+            card.dataset.category === activeCategory;
+
+        card.style.display = matchesText && matchesCategory ? "block" : "none";
+        if(matchesText && matchesCategory) visible++;
+    });
+
+    document.getElementById("empty").style.display = visible ? "none" : "block";
+}
+
+function copyScript(name){
+    navigator.clipboard.writeText(scripts[name]).then(()=>{
+        alert("Script erfolgreich kopiert!");
+    }).catch(()=>{
+        alert("Kopieren fehlgeschlagen. Bitte die Website über HTTPS öffnen.");
+    });
 }
 </script>
+
 </body>
 </html>

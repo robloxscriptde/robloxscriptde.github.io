@@ -5,189 +5,153 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-site-verification" content="-tkU7RX3a49L1x64Og25pAl4MT1w6pFXBlKDSrJUt4s">
-<title>Roblox Script DE | Scripts & Tutorials</title>
-<meta name="description" content="Kostenlose Roblox Studio Scripts, Tutorials und Tools auf Deutsch.">
+<title>ROBLOX SCRIPT DE</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090c14;color:#f5f5f5;font-family:Arial,sans-serif}
-header{background:#111624;padding:22px 7%;border-bottom:1px solid #252c40}
-.logo{font-size:25px;font-weight:900;color:#8b7bff}
-.logo span{color:white}
-nav{margin-top:16px}
-nav a{color:#bbb;text-decoration:none;margin-right:22px}
-nav a:hover{color:#a99cff}
-.hero{text-align:center;padding:70px 20px;background:linear-gradient(135deg,#21164a,#111b32)}
-.hero h1{font-size:clamp(30px,6vw,48px);margin:0}
-.hero h1 span{color:#9887ff}
-.hero p{color:#bbb}
+body{margin:0;background:#0b0d13;color:#f2f3f7;font-family:Arial,sans-serif}
+header{padding:22px 8%;background:#111522;border-bottom:1px solid #252b3b;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:23px;font-weight:900;color:#8b7bff}
+nav a{color:#ddd;text-decoration:none;margin-left:20px}
+.hero{text-align:center;padding:75px 20px;background:linear-gradient(135deg,#171b35,#10121c)}
+.hero h1{font-size:42px;margin:0 0 15px}
+.hero span{color:#8b7bff}
+.hero p{color:#b8bdcc}
+button{background:#7564ff;color:white;border:0;border-radius:8px;padding:11px 17px;cursor:pointer;font-weight:bold}
+button:hover{background:#5948dc}
 main{max-width:1100px;margin:auto;padding:35px 20px}
-.section-title{margin:35px 0 18px}
-.search{width:100%;padding:16px;background:#151b2a;border:1px solid #303950;border-radius:10px;color:white;font-size:16px}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 25px}
-button{background:#7968ed;color:white;border:0;border-radius:8px;padding:12px 16px;cursor:pointer;font-weight:bold}
-button:hover{background:#6251d0}
-.filter{background:#1b2233;color:#ccc;border:1px solid #343c50}
-.filter.active{background:#7968ed;color:white}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px}
-.card{background:#151b29;border:1px solid #293248;border-radius:13px;padding:22px}
-.card h3{margin:10px 0}
-.card p{color:#aaa;line-height:1.5}
-.tag{color:#a99aff;font-size:12px;font-weight:bold}
-.empty{color:#aaa;display:none;padding:20px}
-.info{background:#151b29;padding:22px;border-radius:12px;color:#bbb;line-height:1.6}
-.details{display:none;background:#111624;border:1px solid #343c50;border-radius:14px;padding:24px;margin-top:25px}
-.details pre{white-space:pre-wrap;overflow-x:auto;background:#080b12;padding:18px;border-radius:10px;color:#b9adff;font-size:13px;line-height:1.6}
-.details p{color:#bbb;line-height:1.6}
-.detail-actions{display:flex;gap:10px;flex-wrap:wrap}
-.back{background:#343c50}
-footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252c40;margin-top:55px}
+h2{margin-bottom:20px}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:25px}
+input,select{background:#171b28;border:1px solid #34394b;color:white;padding:12px;border-radius:8px}
+input{flex:1;min-width:200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#151927;border:1px solid #292f42;border-radius:12px;padding:22px}
+.card h3{margin-top:0}
+.tag{color:#9d91ff;font-size:13px}
+.card p,.detail p,.detail li{color:#b9bfd0;line-height:1.6}
+.detail{display:none;background:#151927;border:1px solid #39345f;border-radius:12px;padding:25px;margin-top:25px}
+.detail pre{background:#090c13;padding:18px;border-radius:9px;overflow:auto;color:#b8e7c2;white-space:pre-wrap}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+footer{text-align:center;padding:35px;color:#777;border-top:1px solid #252b3b;margin-top:40px}
+@media(max-width:600px){.hero h1{font-size:30px}nav a{margin-left:8px;font-size:13px}}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">ROBLOX <span>SCRIPT DE</span></div>
+<div class="logo">ROBLOX SCRIPT DE</div>
 <nav>
 <a href="#scripts">Scripts</a>
-<a href="#tutorials">Tutorials</a>
-<a href="#about">Über uns</a>
+<a href="#infos">Über uns</a>
 </nav>
 </header>
 
 <section class="hero">
-<h1>ROBLOX <span>SCRIPT DE</span></h1>
-<p>Deine Plattform für Roblox Studio Scripts, Tutorials und Tools.</p>
+<h1>Deine Welt. Deine <span>Scripts.</span></h1>
+<p>Roblox Studio Scripts, Tutorials und hilfreiche Entwickler-Tipps.</p>
+<button onclick="document.getElementById('scripts').scrollIntoView({behavior:'smooth'})">Scripts entdecken</button>
 </section>
 
 <main>
-<h2 class="section-title" id="scripts">Script-Bibliothek</h2>
-
-<input class="search" id="search" placeholder="🔎 Scripts suchen..." oninput="filterScripts()">
-
-<div class="filters">
-<button class="filter active" onclick="setCategory('Alle',this)">Alle</button>
-<button class="filter" onclick="setCategory('Gameplay',this)">Gameplay</button>
-<button class="filter" onclick="setCategory('GUI',this)">GUI</button>
-<button class="filter" onclick="setCategory('Systeme',this)">Systeme</button>
+<section id="scripts">
+<h2>Script-Bibliothek</h2>
+<div class="controls">
+<input id="search" placeholder="Script suchen..." oninput="filterScripts()">
+<select id="category" onchange="filterScripts()">
+<option value="Alle">Alle Kategorien</option>
+<option value="Systeme">Systeme</option>
+<option value="Gameplay">Gameplay</option>
+<option value="GUI">GUI</option>
+</select>
 </div>
 
-<div class="grid" id="scriptGrid">
+<div class="grid" id="scriptGrid"></div>
 
-<div class="card" data-category="Gameplay" data-search="leaderstats punkte spieler statistik">
-<span class="tag">GAMEPLAY</span>
-<h3>Leaderstats System</h3>
-<p>Zeigt Spielern ihre Punkte in der Roblox-Spielerliste an.</p>
-<button onclick="showDetails('leaderstats')">Script ansehen</button>
-</div>
-
-<div class="card" data-category="Gameplay" data-search="coin münze sammeln punkte">
-<span class="tag">GAMEPLAY</span>
-<h3>Coin Sammelsystem</h3>
-<p>Ein einfaches Sammelsystem für Münzen mit Punktebelohnung.</p>
-<button onclick="showDetails('coins')">Script ansehen</button>
-</div>
-
-<div class="card" data-category="Systeme" data-search="part berührung touch">
-<span class="tag">SYSTEME</span>
-<h3>Touch-Erkennung</h3>
-<p>Erkennt, wenn ein Spieler einen bestimmten Part berührt.</p>
-<button onclick="showDetails('touch')">Script ansehen</button>
-</div>
-
-</div>
-
-<p class="empty" id="empty">Keine Scripts gefunden.</p>
-
-<section class="details" id="details">
-<div class="detail-actions">
-<button class="back" onclick="closeDetails()">← Zurück zur Bibliothek</button>
-</div>
+<div class="detail" id="detail">
+<button onclick="closeDetails()">← Zurück</button>
 <h2 id="detailTitle"></h2>
-<span class="tag" id="detailCategory"></span>
+<div class="tag" id="detailCategory"></div>
 <p id="detailDescription"></p>
-<p><strong>Schwierigkeit:</strong> <span id="detailDifficulty"></span></p>
+<h3>Funktionen</h3>
+<ul id="detailFeatures"></ul>
+<h3>Voraussetzungen</h3>
+<p id="detailRequirements"></p>
+<h3>Installation</h3>
+<p id="detailInstall"></p>
 <h3>Script-Code</h3>
-<pre id="detailCode"></pre>
-<div class="detail-actions">
-<button onclick="copyCurrentScript()">Code kopieren</button>
+<pre><code id="detailCode"></code></pre>
+<div class="actions">
+<button onclick="copyCurrentScript()">Script kopieren</button>
 </div>
-<h3>Installationsanleitung</h3>
-<p id="detailInstructions"></p>
+</div>
 </section>
 
-<h2 class="section-title" id="tutorials">Tutorials</h2>
-<div class="grid">
-<div class="card">
-<span class="tag">ANFÄNGER</span>
-<h3>Roblox Studio Grundlagen</h3>
-<p>Lerne die Grundlagen von Roblox Studio und Lua.</p>
-</div>
-<div class="card">
-<span class="tag">TUTORIAL</span>
-<h3>Scripts einfügen</h3>
-<p>Erfahre, wo du Scripts in deinem eigenen Roblox-Spiel einfügst.</p>
-</div>
-</div>
-
-<h2 class="section-title" id="about">Über Roblox Script DE</h2>
-<div class="info">
-Roblox Script DE ist eine unabhängige Plattform für Roblox-Entwickler. Hier findest du Scripts, Tutorials und hilfreiche Informationen rund um Roblox Studio.
-</div>
+<section id="infos" style="margin-top:65px">
+<h2>Über ROBLOX SCRIPT DE</h2>
+<p style="color:#b9bfd0;line-height:1.7">
+Hier findest du Roblox Studio Scripts, Erklärungen und Tutorials.
+Unser Ziel ist es, Entwicklern den Einstieg zu erleichtern und neue Ideen
+für eigene Roblox-Spiele zu liefern.
+</p>
+</section>
 </main>
 
-<footer>
-<p>© 2026 Roblox Script DE</p>
-<p>Unabhängige Community. Nicht mit Roblox Corporation verbunden.</p>
-</footer>
+<footer>© 2026 ROBLOX SCRIPT DE · Scripts & Tutorials</footer>
 
 <script>
-const scripts = {
-leaderstats:{
+const scripts = [
+{
 title:"Leaderstats System",
-category:"GAMEPLAY",
-description:"Dieses Script erstellt für jeden Spieler eine Punkteanzeige in der Roblox-Spielerliste.",
-difficulty:"Anfänger",
-instructions:"Öffne Roblox Studio. Erstelle in ServerScriptService ein neues Script und füge diesen Code ein.",
+category:"Systeme",
+description:"Dieses Script erstellt eine Leaderstats-Anzeige. Spieler erhalten automatisch einen Coins-Wert, der in der Spielerliste angezeigt wird.",
+features:["Erstellt automatisch Leaderstats","Jeder Spieler erhält 0 Coins","Wert wird in der Spielerliste angezeigt"],
+requirements:"Roblox Studio und ein eigenes Roblox-Spiel.",
+install:"Erstelle in ServerScriptService ein neues Script. Füge den Code ein und starte dein Spiel zum Testen.",
 code:`game.Players.PlayerAdded:Connect(function(player)
     local leaderstats = Instance.new("Folder")
     leaderstats.Name = "leaderstats"
     leaderstats.Parent = player
 
-    local points = Instance.new("IntValue")
-    points.Name = "Punkte"
-    points.Value = 0
-    points.Parent = leaderstats
+    local coins = Instance.new("IntValue")
+    coins.Name = "Coins"
+    coins.Value = 0
+    coins.Parent = leaderstats
 end)`
 },
-coins:{
+{
 title:"Coin Sammelsystem",
-category:"GAMEPLAY",
-description:"Spieler erhalten einen Punkt, wenn sie die Münze berühren. Die Münze verschwindet danach.",
-difficulty:"Anfänger",
-instructions:"Erstelle einen Part in Workspace. Füge direkt in diesen Part ein neues Script ein. Das Leaderstats System muss ebenfalls vorhanden sein.",
+category:"Gameplay",
+description:"Mit diesem Beispiel können Spieler Coins einsammeln, indem sie einen Coin-Block in der Spielwelt berühren.",
+features:["Erkennt die Berührung eines Spielers","Erhöht dessen Coins-Wert","Verhindert mehrfaches Einsammeln desselben Coins"],
+requirements:"Ein Leaderstats-System mit einem Coins-Wert und ein Part in Workspace.",
+install:"Lege einen Part in Workspace an. Füge diesem Part ein Script hinzu. Stelle sicher, dass dein Leaderstats-System aktiv ist.",
 code:`local coin = script.Parent
+local collected = false
 
 coin.Touched:Connect(function(hit)
+    if collected then return end
+
     local character = hit.Parent
     local player = game.Players:GetPlayerFromCharacter(character)
 
     if player then
         local stats = player:FindFirstChild("leaderstats")
-        local points = stats and stats:FindFirstChild("Punkte")
+        local coins = stats and stats:FindFirstChild("Coins")
 
-        if points then
-            points.Value = points.Value + 1
+        if coins then
+            collected = true
+            coins.Value += 1
             coin:Destroy()
         end
     end
 end)`
 },
-touch:{
+{
 title:"Touch-Erkennung",
-category:"SYSTEME",
-description:"Erkennt, wenn ein Spieler einen bestimmten Part berührt, und gibt seinen Namen in der Ausgabe aus.",
-difficulty:"Anfänger",
-instructions:"Erstelle einen Part in Workspace und füge direkt in diesen Part ein neues Script ein.",
+category:"Gameplay",
+description:"Dieses Script erkennt, wenn ein Spieler einen bestimmten Part berührt. Es eignet sich als Grundlage für Checkpoints, Fallen oder andere Spielmechaniken.",
+features:["Erkennt Spielerberührungen","Gibt den Spielernamen aus","Kann für eigene Spielmechaniken erweitert werden"],
+requirements:"Ein Part in Workspace und ein Script direkt im Part.",
+install:"Erstelle einen Part in Workspace. Füge ein Script direkt in den Part ein und starte das Spiel.",
 code:`local part = script.Parent
 
 part.Touched:Connect(function(hit)
@@ -199,64 +163,75 @@ part.Touched:Connect(function(hit)
     end
 end)`
 }
-};
+];
 
-let activeCategory="Alle";
-let currentScript=null;
+let currentScript = null;
 
-function setCategory(category,button){
-    activeCategory=category;
-    document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
-    button.classList.add("active");
-    filterScripts();
-}
+function renderScripts(list) {
+    const grid = document.getElementById("scriptGrid");
+    grid.innerHTML = "";
 
-function filterScripts(){
-    const query=document.getElementById("search").value.toLowerCase();
-    let visible=0;
-
-    document.querySelectorAll("#scriptGrid .card").forEach(card=>{
-        const textMatch=card.dataset.search.includes(query) || card.innerText.toLowerCase().includes(query);
-        const categoryMatch=activeCategory==="Alle" || card.dataset.category===activeCategory;
-        card.style.display=textMatch && categoryMatch?"block":"none";
-        if(textMatch && categoryMatch) visible++;
-    });
-
-    document.getElementById("empty").style.display=visible?"none":"block";
-}
-
-function showDetails(name){
-    const script=scripts[name];
-    currentScript=name;
-
-    document.getElementById("detailTitle").textContent=script.title;
-    document.getElementById("detailCategory").textContent=script.category;
-    document.getElementById("detailDescription").textContent=script.description;
-    document.getElementById("detailDifficulty").textContent=script.difficulty;
-    document.getElementById("detailCode").textContent=script.code;
-    document.getElementById("detailInstructions").textContent=script.instructions;
-
-    document.getElementById("details").style.display="block";
-    document.getElementById("details").scrollIntoView({behavior:"smooth"});
-}
-
-function closeDetails(){
-    document.getElementById("details").style.display="none";
-    currentScript=null;
-    document.getElementById("scripts").scrollIntoView({behavior:"smooth"});
-}
-
-function copyCurrentScript(){
-    if(!currentScript)return;
-    const code=scripts[currentScript].code;
-
-    navigator.clipboard.writeText(code).then(()=>{
-        alert("Script erfolgreich kopiert!");
-    }).catch(()=>{
-        alert("Kopieren fehlgeschlagen. Bitte die Website über HTTPS öffnen.");
+    list.forEach(script => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+            <div class="tag">${script.category}</div>
+            <h3>${script.title}</h3>
+            <p>${script.description}</p>
+            <button>Script ansehen</button>
+        `;
+        card.querySelector("button").onclick = () => showDetails(script);
+        grid.appendChild(card);
     });
 }
+
+function filterScripts() {
+    const search = document.getElementById("search").value.toLowerCase();
+    const category = document.getElementById("category").value;
+
+    const filtered = scripts.filter(script =>
+        (script.title.toLowerCase().includes(search) ||
+         script.description.toLowerCase().includes(search)) &&
+        (category === "Alle" || script.category === category)
+    );
+
+    renderScripts(filtered);
+}
+
+function showDetails(script) {
+    currentScript = script;
+    document.getElementById("detailTitle").textContent = script.title;
+    document.getElementById("detailCategory").textContent = script.category;
+    document.getElementById("detailDescription").textContent = script.description;
+    document.getElementById("detailRequirements").textContent = script.requirements;
+    document.getElementById("detailInstall").textContent = script.install;
+    document.getElementById("detailCode").textContent = script.code;
+
+    const features = document.getElementById("detailFeatures");
+    features.innerHTML = "";
+    script.features.forEach(feature => {
+        const li = document.createElement("li");
+        li.textContent = feature;
+        features.appendChild(li);
+    });
+
+    document.getElementById("detail").style.display = "block";
+    document.getElementById("detail").scrollIntoView({behavior:"smooth"});
+}
+
+function closeDetails() {
+    document.getElementById("detail").style.display = "none";
+    currentScript = null;
+}
+
+function copyCurrentScript() {
+    if (!currentScript) return;
+    navigator.clipboard.writeText(currentScript.code)
+        .then(() => alert("Script wurde kopiert!"))
+        .catch(() => alert("Kopieren nicht möglich. Bitte den Code markieren und kopieren."));
+}
+
+renderScripts(scripts);
 </script>
-
 </body>
 </html>

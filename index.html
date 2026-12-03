@@ -274,10 +274,58 @@ demo.querySelector("#buySword").addEventListener("click", () => {
     }
 
     document.getElementById("detail").style.display = "block";
+    renderRating(script);
     document.getElementById("detail").scrollIntoView({behavior:"smooth"});
 }
 
-function closeDetails() {
+function renderRating(script) {
+    const detail = document.getElementById("detail");
+    const oldRating = document.getElementById("ratingBox");
+
+    if (oldRating) oldRating.remove();
+
+    const box = document.createElement("div");
+    box.id = "ratingBox";
+    box.style.cssText = "background:#20263a;padding:20px;border-radius:10px;margin:20px 0;";
+
+    box.innerHTML = `
+        <h3>Script bewerten</h3>
+        <p>Wie findest du dieses Script?</p>
+        <div id="ratingStars"></div>
+        <p id="ratingMessage"></p>
+    `;
+
+    detail.appendChild(box);
+
+    const stars = box.querySelector("#ratingStars");
+
+    for (let i = 1; i <= 5; i++) {
+        const button = document.createElement("button");
+        button.textContent = "★";
+        button.style.cssText = "font-size:25px;margin:3px;padding:5px 9px;";
+        button.onclick = () => {
+            localStorage.setItem("rating_" + script.title, i);
+            box.querySelector("#ratingMessage").textContent =
+                "Du hast " + i + " von 5 Sternen vergeben!";
+            updateStars(i);
+        };
+        stars.appendChild(button);
+    }
+
+    function updateStars(value) {
+        [...stars.children].forEach((star, index) => {
+            star.style.background = index < value ? "#7564ff" : "#34394b";
+        });
+    }
+
+    const saved = localStorage.getItem("rating_" + script.title);
+    if (saved) {
+        updateStars(Number(saved));
+        box.querySelector("#ratingMessage").textContent =
+            "Deine Bewertung: " + saved + " von 5 Sternen";
+    }
+}
+    function closeDetails() {
     document.getElementById("detail").style.display = "none";
     currentScript = null;
 }

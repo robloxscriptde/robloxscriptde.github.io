@@ -253,6 +253,18 @@ function showDetails(script) {
         features.appendChild(li);
     });
 
+    if (script.title === "Shop-System mit Coins") {
+        const demo = document.createElement("div");
+        demo.style.cssText = "background:#20263a;padding:20px;border-radius:10px;margin:20px 0;";
+        demo.innerHTML = `
+            <h3>Shop-Demo</h3>
+            <p>Schwert kostet 50 Coins</p>
+            <p>Demo: Hier kannst du sehen, wie ein Kauf-Button aussehen könnte.</p>
+            <button type="button">Schwert kaufen</button>
+        `;
+        document.getElementById("detail").appendChild(demo);
+    }
+
     document.getElementById("detail").style.display = "block";
     document.getElementById("detail").scrollIntoView({behavior:"smooth"});
 }

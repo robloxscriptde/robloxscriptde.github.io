@@ -182,7 +182,25 @@ footer {
         </div>
 
     </div>
+<section>
+    <h2>➕ Neues Script hinzufügen</h2>
 
+    <input id="scriptName" type="text"
+        placeholder="Name des Scripts"
+        style="width:100%;padding:12px;margin-bottom:12px;border-radius:7px;border:0;">
+
+    <textarea id="scriptDescription"
+        placeholder="Beschreibung des Scripts"
+        style="width:100%;padding:12px;margin-bottom:12px;border-radius:7px;border:0;min-height:90px;"></textarea>
+
+    <textarea id="scriptCode"
+        placeholder="Roblox Lua Script hier einfügen"
+        style="width:100%;padding:12px;margin-bottom:12px;border-radius:7px;border:0;min-height:140px;"></textarea>
+
+    <button onclick="addScript()">Script speichern</button>
+
+    <p id="saveMessage" class="muted"></p>
+</section>
     <section>
         <h2>📦 Script-Verwaltung</h2>
 
@@ -252,6 +270,35 @@ footer {
 <footer>
     ROBLOX SCRIPT DE · Admin Dashboard · Version 1.0
 </footer>
+<script>
+function addScript() {
+    const name = document.getElementById("scriptName").value.trim();
+    const description = document.getElementById("scriptDescription").value.trim();
+    const code = document.getElementById("scriptCode").value.trim();
 
+    if (!name || !description || !code) {
+        document.getElementById("saveMessage").textContent =
+            "Bitte fülle alle drei Felder aus.";
+        return;
+    }
+
+    const scripts = JSON.parse(localStorage.getItem("myScripts") || "[]");
+
+    scripts.push({
+        name: name,
+        description: description,
+        code: code
+    });
+
+    localStorage.setItem("myScripts", JSON.stringify(scripts));
+
+    document.getElementById("saveMessage").textContent =
+        "Script wurde lokal gespeichert!";
+
+    document.getElementById("scriptName").value = "";
+    document.getElementById("scriptDescription").value = "";
+    document.getElementById("scriptCode").value = "";
+}
+</script>
 </body>
 </html>

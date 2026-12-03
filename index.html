@@ -263,7 +263,12 @@ function renderScripts(list) {
         card.className = "card";
         card.innerHTML = `
             <div class="tag">${script.category}</div>
-            <h3>${script.title}</h3>
+           <h3>${script.title}</h3>
+<p style="color:#ffd700">
+    ${localStorage.getItem("rating_" + script.title)
+        ? "★".repeat(Number(localStorage.getItem("rating_" + script.title))) + "☆".repeat(5 - Number(localStorage.getItem("rating_" + script.title)))
+        : "Noch nicht bewertet"}
+</p>
             <p>${script.description}</p>
             <button>Script ansehen</button>
         `;

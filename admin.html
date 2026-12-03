@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | ROBLOX SCRIPT DE</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #10131f;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #191e30;
+    padding: 22px 30px;
+    border-bottom: 1px solid #303750;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+header h1 {
+    color: #7c9cff;
+    font-size: 23px;
+}
+
+header a {
+    color: #b9c8ff;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.welcome {
+    margin-bottom: 30px;
+}
+
+.welcome h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: #aab2ca;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.card {
+    background: #1b2135;
+    border: 1px solid #303750;
+    padding: 23px;
+    border-radius: 12px;
+}
+
+.card h3 {
+    color: #aebeff;
+    margin-bottom: 12px;
+}
+
+.number {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.muted {
+    color: #929bb5;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+section {
+    background: #1b2135;
+    border: 1px solid #303750;
+    padding: 24px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+section h2 {
+    margin-bottom: 18px;
+    color: #aebeff;
+}
+
+.item {
+    background: #252d45;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.status {
+    color: #f5c451;
+    font-size: 13px;
+}
+
+button {
+    background: #526fe0;
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #6d87f0;
+}
+
+footer {
+    text-align: center;
+    color: #78819b;
+    padding: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>ROBLOX SCRIPT DE | ADMIN</h1>
+    <a href="index.html">← Zurück zur Website</a>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h2>Dashboard</h2>
+        <p>Willkommen in der Verwaltungsübersicht von ROBLOX SCRIPT DE.</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>📦 Scripts</h3>
+            <div class="number">4</div>
+            <p class="muted">Aktuell auf der Website</p>
+        </div>
+
+        <div class="card">
+            <h3>👥 Besucher</h3>
+            <div class="number">–</div>
+            <p class="muted">Wird später verbunden</p>
+        </div>
+
+        <div class="card">
+            <h3>⭐ Bewertungen</h3>
+            <div class="number">–</div>
+            <p class="muted">Noch nicht zentral erfasst</p>
+        </div>
+
+        <div class="card">
+            <h3>📋 Script-Wünsche</h3>
+            <div class="number">3</div>
+            <p class="muted">Geplante Projekte</p>
+        </div>
+
+    </div>
+
+    <section>
+        <h2>📦 Script-Verwaltung</h2>
+
+        <div class="item">
+            <span>Leaderstats System</span>
+            <span class="status">● Auf Website</span>
+        </div>
+
+        <div class="item">
+            <span>Coin Sammelsystem</span>
+            <span class="status">● Auf Website</span>
+        </div>
+
+        <div class="item">
+            <span>Touch-Erkennung</span>
+            <span class="status">● Auf Website</span>
+        </div>
+
+        <div class="item">
+            <span>Shop-System mit Coins</span>
+            <span class="status">● Auf Website</span>
+        </div>
+
+        <p class="muted">Die Verwaltung wird später mit der Script-Bibliothek verbunden.</p>
+    </section>
+
+    <section>
+        <h2>🚀 Geplante Funktionen</h2>
+
+        <div class="item">
+            <span>Admin Panel für Roblox-Spiele</span>
+            <span class="status">GEPLANT</span>
+        </div>
+
+        <div class="item">
+            <span>Auto-System</span>
+            <span class="status">GEPLANT</span>
+        </div>
+
+        <div class="item">
+            <span>Haustier-System</span>
+            <span class="status">GEPLANT</span>
+        </div>
+    </section>
+
+    <section>
+        <h2>⚙️ Systemstatus</h2>
+
+        <div class="item">
+            <span>Website</span>
+            <span style="color:#42d98b">● Online</span>
+        </div>
+
+        <div class="item">
+            <span>GitHub Pages</span>
+            <span style="color:#42d98b">● Aktiv</span>
+        </div>
+
+        <div class="item">
+            <span>Datenbank</span>
+            <span class="status">Noch nicht verbunden</span>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    ROBLOX SCRIPT DE · Admin Dashboard · Version 1.0
+</footer>
+
+</body>
+</html>

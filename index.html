@@ -268,7 +268,8 @@ function renderScripts(list) {
         const card = document.createElement("div");
         card.className = "card";
         card.innerHTML = `
-            <div class="tag">${script.category}</div>
+           <div class="tag">${script.category}</div>
+${script.title === "Shop-System mit Coins" ? '<span style="background:#00c853;color:white;padding:5px 10px;border-radius:6px;font-size:12px">NEU</span>' : ""}
            <h3>${script.title}</h3>
 <p style="color:#ffd700">
     ${localStorage.getItem("rating_" + script.title)

@@ -163,6 +163,44 @@ part.Touched:Connect(function(hit)
     end
 end)`
 }
+    
+,
+{
+title:"Shop-System mit Coins",
+category:"Systeme",
+description:"Ein einfaches Shop-System, bei dem Spieler Items mit ihren gesammelten Coins kaufen können.",
+features:[
+"Überprüft den Coins-Kontostand",
+"Zieht Coins beim Kauf ab",
+"Gibt das gekaufte Item ins Inventar"
+],
+requirements:"Roblox Studio, ein Leaderstats-System mit Coins und ein Item im ServerStorage.",
+install:"Erstelle in ServerScriptService ein Script. Lege außerdem einen Ordner namens ShopItems in ServerStorage an und füge dort deine kaufbaren Items ein.",
+code:`local ServerStorage = game:GetService("ServerStorage")
+
+local function buyItem(player, itemName, price)
+    local stats = player:FindFirstChild("leaderstats")
+    local coins = stats and stats:FindFirstChild("Coins")
+    local items = ServerStorage:FindFirstChild("ShopItems")
+
+    if not coins or not items then return end
+    if coins.Value < price then return end
+
+    local item = items:FindFirstChild(itemName)
+    if not item then return end
+
+    coins.Value -= price
+    item:Clone().Parent = player:WaitForChild("Backpack")
+end
+
+-- Beispiel: Kauf eines Schwertes für 50 Coins
+game.ReplicatedStorage.BuyItem.OnServerEvent:Connect(function(player, itemName)
+    if itemName == "Sword" then
+        buyItem(player, itemName, 50)
+    end
+end)`
+}
+
 ];
 
 let currentScript = null;

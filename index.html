@@ -399,6 +399,7 @@ function renderRating(script) {
             box.querySelector("#ratingMessage").textContent =
                 "Du hast " + i + " von 5 Sternen vergeben!";
             updateStars(i);
+            renderPopularScripts();
         };
         stars.appendChild(button);
     }

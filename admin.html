@@ -138,6 +138,72 @@ footer {
     color: #78819b;
     padding: 30px;
 }
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    background: #0f172a;
+}
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    background: #111827;
+    padding: 25px 15px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.sidebar h2 {
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar a {
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.sidebar a:hover {
+    background: #334155;
+    color: white;
+}
+
+.admin-layout .container {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+@media (max-width: 700px) {
+    .admin-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: auto;
+        min-width: 0;
+    }
+
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .admin-layout .container {
+        padding: 15px;
+    }
+}    
 </style>
 </head>
 
@@ -161,9 +227,26 @@ footer {
     <a href="index.html">← Zurück zur Website</a>
 </header>
 
-<div class="container">
+<div class="admin-layout">
 
-    <div class="welcome">
+    <aside class="sidebar">
+        <h2>ROBLOX SCRIPT DE</h2>
+
+        <nav>
+            <a href="#dashboard">🏠 Dashboard</a>
+            <a href="#addScript">➕ Scripts hinzufügen</a>
+          <a href="#library">📚 Script-Bibliothek</a>
+            <a href="#management">📦 Script-Verwaltung</a>
+            <a href="#planned">🚀 Geplante Funktionen</a>
+            <a href="#system">⚙️ Systemstatus</a>
+        </nav>
+
+        <a href="#" onclick="adminLogout()">🚪 Abmelden</a>
+    </aside>
+
+    <main class="container">
+
+  <div class="welcome" id="dashboard">
         <h2>Dashboard</h2>
         <p>Willkommen in der Verwaltungsübersicht von ROBLOX SCRIPT DE.</p>
     </div>
@@ -195,7 +278,7 @@ footer {
         </div>
 
     </div>
-<section>
+<section id="addScript">
     <h2>➕ Neues Script hinzufügen</h2>
 
     <input id="scriptName" type="text"
@@ -214,11 +297,11 @@ footer {
 
     <p id="saveMessage" class="muted"></p>
 </section>
-    <section>
+ <section id="library">
     <h2>📚 Gespeicherte Scripts</h2>
     <div id="savedScripts"></div>
 </section>
-    <section>
+    <section id="management">
         <h2>📦 Script-Verwaltung</h2>
 
         <div class="item">
@@ -244,7 +327,7 @@ footer {
         <p class="muted">Die Verwaltung wird später mit der Script-Bibliothek verbunden.</p>
     </section>
 
-    <section>
+<section id="planned">
         <h2>🚀 Geplante Funktionen</h2>
 
         <div class="item">
@@ -263,7 +346,7 @@ footer {
         </div>
     </section>
 
-    <section>
+    <section id="system">
         <h2>⚙️ Systemstatus</h2>
 
         <div class="item">
@@ -280,10 +363,10 @@ footer {
             <span>Datenbank</span>
             <span class="status">Noch nicht verbunden</span>
         </div>
-    </section>
+     </section>
 
+</main>
 </div>
-
 <footer>
     ROBLOX SCRIPT DE · Admin Dashboard · Version 1.0
 </footer>
@@ -378,15 +461,15 @@ async function deleteScript(id) {
         return;
     }
 
-
+renderSavedScripts();
    
-    renderSavedScripts();
 }
 
-renderSavedScripts();
 </script>
 
 </div>
+
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
@@ -397,6 +480,7 @@ const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
 );
+
     async function adminLogin() {
     const email = document.getElementById("adminEmail").value;
     const password = document.getElementById("adminPassword").value;
@@ -415,6 +499,7 @@ const supabaseClient = window.supabase.createClient(
     message.textContent = "Erfolgreich angemeldet!";
         document.getElementById("loginBox").style.display = "none";
 document.getElementById("adminContent").style.display = "block";
+        await renderSavedScripts();
 }
 </script>
 </body>

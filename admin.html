@@ -288,48 +288,56 @@ footer {
     ROBLOX SCRIPT DE · Admin Dashboard · Version 1.0
 </footer>
 <script>
-function addScript() {
+async function addScript() {
     const name = document.getElementById("scriptName").value.trim();
     const description = document.getElementById("scriptDescription").value.trim();
     const code = document.getElementById("scriptCode").value.trim();
+    const message = document.getElementById("saveMessage");
 
     if (!name || !description || !code) {
-        document.getElementById("saveMessage").textContent =
-            "Bitte fülle alle drei Felder aus.";
+        message.textContent = "Bitte fülle alle drei Felder aus.";
         return;
     }
 
-    const scripts = JSON.parse(localStorage.getItem("myScripts") || "[]");
+    const { error } = await supabaseClient
+        .from("scripts")
+        .insert([{ name, description, code }]);
 
-    scripts.push({
-        name: name,
-        description: description,
-        code: code
-    });
+    if (error) {
+        message.textContent = "Fehler: " + error.message;
+        return;
+    }
 
-    localStorage.setItem("myScripts", JSON.stringify(scripts));
+    message.textContent = "Script erfolgreich gespeichert!";
+    document.getElementById("scriptName").value = "";
+    document.getElementById("scriptDescription").value = "";
+    document.getElementById("scriptCode").value = "";
 
-    document.getElementById("saveMessage").textContent =
-        "Script wurde lokal gespeichert!";
-
-  document.getElementById("scriptName").value = "";
-document.getElementById("scriptDescription").value = "";
-document.getElementById("scriptCode").value = "";
-
-renderSavedScripts();
+    renderSavedScripts();
 }
-    function renderSavedScripts() {
-    const scripts = JSON.parse(localStorage.getItem("myScripts") || "[]");
+async function renderSavedScripts() {
     const container = document.getElementById("savedScripts");
+
+    container.innerHTML = "<p class='muted'>Scripts werden geladen...</p>";
+
+    const { data: scripts, error } = await supabaseClient
+        .from("scripts")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        container.textContent = "Fehler beim Laden: " + error.message;
+        return;
+    }
 
     container.innerHTML = "";
 
-    if (scripts.length === 0) {
+    if (!scripts || scripts.length === 0) {
         container.innerHTML = "<p class='muted'>Noch keine Scripts gespeichert.</p>";
         return;
     }
 
-    scripts.forEach((script, index) => {
+    scripts.forEach((script) => {
         const item = document.createElement("div");
         item.className = "item";
 
@@ -339,23 +347,39 @@ renderSavedScripts();
         const description = document.createElement("p");
         description.textContent = script.description;
 
+        const code = document.createElement("pre");
+        code.textContent = script.code;
+
         const button = document.createElement("button");
         button.textContent = "Löschen";
         button.style.background = "#c0392b";
 
         button.onclick = function() {
-            deleteScript(index);
+            deleteScript(script.id);
         };
 
         item.appendChild(title);
         item.appendChild(description);
+        item.appendChild(code);
         item.appendChild(button);
 
         container.appendChild(item);
     });
 }
 
-function deleteScript(index) {
+async function deleteScript(id) {
+    const { error } = await supabaseClient
+        .from("scripts")
+        .delete()
+        .eq("id", id);
+
+    if (error) {
+        alert("Fehler beim Löschen: " + error.message);
+        return;
+    }
+
+    renderSavedScripts();
+} 
     const scripts = JSON.parse(localStorage.getItem("myScripts") || "[]");
     scripts.splice(index, 1);
     localStorage.setItem("myScripts", JSON.stringify(scripts));

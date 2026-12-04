@@ -378,11 +378,8 @@ async function deleteScript(id) {
         return;
     }
 
-    renderSavedScripts();
-} 
-    const scripts = JSON.parse(localStorage.getItem("myScripts") || "[]");
-    scripts.splice(index, 1);
-    localStorage.setItem("myScripts", JSON.stringify(scripts));
+
+   
     renderSavedScripts();
 }
 

@@ -142,7 +142,20 @@ footer {
 </head>
 
 <body>
+<div id="loginBox" style="max-width:400px;margin:80px auto;padding:25px;background:#1e293b;border-radius:12px;">
+    <h2>Admin-Anmeldung</h2>
 
+    <input id="adminEmail" type="email" placeholder="E-Mail-Adresse"
+        style="width:100%;padding:12px;margin-bottom:12px;">
+
+    <input id="adminPassword" type="password" placeholder="Passwort"
+        style="width:100%;padding:12px;margin-bottom:12px;">
+
+    <button onclick="adminLogin()">Anmelden</button>
+
+    <p id="loginMessage"></p>
+</div>
+    <div id="adminContent" style="display:none;">
 <header>
     <h1>ROBLOX SCRIPT DE | ADMIN</h1>
     <a href="index.html">← Zurück zur Website</a>
@@ -352,7 +365,7 @@ function deleteScript(index) {
 renderSavedScripts();
 </script>
 
-
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
@@ -363,6 +376,25 @@ const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
 );
+    async function adminLogin() {
+    const email = document.getElementById("adminEmail").value;
+    const password = document.getElementById("adminPassword").value;
+    const message = document.getElementById("loginMessage");
+
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: password
+    });
+
+    if (error) {
+        message.textContent = "Anmeldung fehlgeschlagen: " + error.message;
+        return;
+    }
+
+    message.textContent = "Erfolgreich angemeldet!";
+        document.getElementById("loginBox").style.display = "none";
+document.getElementById("adminContent").style.display = "block";
+}
 </script>
 </body>
 </html>

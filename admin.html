@@ -202,6 +202,10 @@ footer {
     <p id="saveMessage" class="muted"></p>
 </section>
     <section>
+    <h2>📚 Gespeicherte Scripts</h2>
+    <div id="savedScripts"></div>
+</section>
+    <section>
         <h2>📦 Script-Verwaltung</h2>
 
         <div class="item">
@@ -295,10 +299,57 @@ function addScript() {
     document.getElementById("saveMessage").textContent =
         "Script wurde lokal gespeichert!";
 
-    document.getElementById("scriptName").value = "";
-    document.getElementById("scriptDescription").value = "";
-    document.getElementById("scriptCode").value = "";
+  document.getElementById("scriptName").value = "";
+document.getElementById("scriptDescription").value = "";
+document.getElementById("scriptCode").value = "";
+
+renderSavedScripts();
 }
+    function renderSavedScripts() {
+    const scripts = JSON.parse(localStorage.getItem("myScripts") || "[]");
+    const container = document.getElementById("savedScripts");
+
+    container.innerHTML = "";
+
+    if (scripts.length === 0) {
+        container.innerHTML = "<p class='muted'>Noch keine Scripts gespeichert.</p>";
+        return;
+    }
+
+    scripts.forEach((script, index) => {
+        const item = document.createElement("div");
+        item.className = "item";
+
+        const title = document.createElement("strong");
+        title.textContent = script.name;
+
+        const description = document.createElement("p");
+        description.textContent = script.description;
+
+        const button = document.createElement("button");
+        button.textContent = "Löschen";
+        button.style.background = "#c0392b";
+
+        button.onclick = function() {
+            deleteScript(index);
+        };
+
+        item.appendChild(title);
+        item.appendChild(description);
+        item.appendChild(button);
+
+        container.appendChild(item);
+    });
+}
+
+function deleteScript(index) {
+    const scripts = JSON.parse(localStorage.getItem("myScripts") || "[]");
+    scripts.splice(index, 1);
+    localStorage.setItem("myScripts", JSON.stringify(scripts));
+    renderSavedScripts();
+}
+
+renderSavedScripts();
 </script>
 </body>
 </html>
